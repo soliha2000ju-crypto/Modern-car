@@ -1,0 +1,318 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display","SF Pro Text", "Segoe UI", sans-serif;
+background: #000000;
+color: #ffffff;
+}
+
+/* =========================
+NAV / CATEGORIES
+========================= */
+
+nav {
+width: 100%;
+max-width: 1400px;
+margin: 0 auto;
+padding: 45px 30px;
+
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+gap: 20px;
+}
+
+/* =========================
+CATEGORY CARD
+========================= */
+
+.cat {
+background: #1f1f1f;
+
+border-radius: 28px;
+min-height: 150px;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+
+padding: 25px 15px;
+
+cursor: pointer;
+
+transition:
+transform 0.35s ease,
+box-shadow 0.35s ease,
+background 0.35s ease;
+
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.cat:hover {
+transform: translateY(-8px) scale(1.02);
+background: #fff;
+
+box-shadow:
+0 15px 35px rgba(0, 0, 0, 0.08),
+0 5px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================
+IMAGE
+========================= */
+
+.cat img {
+width: 200px;
+height: 200px;
+
+object-fit: contain;
+
+margin-bottom: 18px;
+
+transition: transform 0.4s ease;
+}
+
+.cat:hover img {
+transform: scale(1.08);
+}
+
+/* =========================
+TEXT
+========================= */
+
+.cat p {
+font-size: 17px;
+font-weight: 500;
+letter-spacing: -0.3px;
+
+color: #ffffff;
+
+text-align: center;
+}
+
+/* =========================
+TABLET
+========================= */
+
+@media (max-width: 1100px) {
+nav {
+grid-template-columns: repeat(3, 1fr);
+padding: 35px 25px;
+}
+
+.cat {
+min-height: 180px;
+}
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 650px) {
+nav {
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+padding: 25px 15px;
+}
+
+.cat {
+min-height: 170px;
+border-radius: 22px;
+}
+
+.cat img {
+width: 90px;
+height: 90px;
+}
+
+.cat p {
+font-size: 15px;
+}
+}
+
+/* =========================
+SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+nav {
+gap: 12px;
+}
+
+.cat {
+min-height: 150px;
+padding: 15px 10px;
+}
+
+.cat img {
+width: 75px;
+height: 75px;
+margin-bottom: 12px;
+}
+
+.cat p {
+font-size: 14px;
+}
+}
+
+
+
+
+/* Mahsulotlar */
+.wrap {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.card {
+  position: relative;
+  background: rgb(0, 0, 0);
+  border-radius: 15px;
+  padding: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card > img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+/* Best va Sale */
+.card button {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Agar ikkala button bo'lsa */
+.card button:nth-of-type(2) {
+  left: auto;
+  right: 15px;
+}
+
+/* Mahsulot nomi */
+.card p:nth-of-type(1) {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Narx */
+.card p:nth-of-type(2) {
+  font-size: 17px;
+  font-weight: bold;
+  color: #a7a7a7;
+}
+
+/* Ranglar */
+.colors {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.colors span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .wrap {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  nav {
+    gap: 15px;
+  }
+}
+
+/* Telefon */
+@media (max-width: 650px) {
+  .wrap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 10px;
+  }
+
+  .card > img {
+    height: 170px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  .cat {
+    width: 90px;
+  }
+
+  .cat img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cat p {
+    font-size: 12px;
+  }
+}
+
+/* Juda kichik ekran */
+@media (max-width: 400px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+nav{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+.best{
+  padding: 15px 10px;
+  width: 200px;
+  border-radius: 10px;
+  background: #232323;
+  color: white;
+  border: 2px solid dodgerblue;
+  font-size: 20px;
+}
+.sale{
+  padding: 15px 10px;
+  width: 200px;
+  border-radius: 10px;
+  background: #232323;
+  color: white;
+  border: 2px solid crimson;
+  font-size: 20px;
+}
+}
